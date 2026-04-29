@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Growth Partner for B2B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root { --white: #fff; --black: #000; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'DM Sans', Arial, sans-serif;
+      font-weight: 400;
+      line-height: 130%;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      background-color: #111113;
+      color: #f0f0f2;
+    }
+    a { text-decoration: none; }
+    hr { border: none; border-top: 1px solid rgba(240,240,242,0.08); margin: 0; }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 80px;
+    }
+
+    .photo-edit {
+      filter: brightness(0.78) saturate(0.55) contrast(1.08);
+    }
+    .photo-portrait {
+      filter: brightness(0.9) saturate(0.7);
+    }
+
+    .tag {
+      display: inline-flex; align-items: center;
+      border: 1px solid rgba(240,240,242,0.18);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 13px;
+      color: rgba(240,240,242,0.5);
+      white-space: nowrap;
+    }
+
+    /* Accordion */
+    .acc-item { border-top: 1px solid rgba(240,240,242,0.09); }
+    .acc-item:last-child { border-bottom: 1px solid rgba(240,240,242,0.09); }
+    .acc-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; background: none; border: none;
+      color: #f0f0f2;
+      font-family: 'DM Sans', Arial, sans-serif;
+      font-size: 20px; font-weight: 400;
+      padding: 26px 0; cursor: pointer; text-align: left; gap: 20px;
+    }
+    .acc-icon {
+      width: 20px; height: 20px; flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .acc-btn.open .acc-icon { transform: rotate(45deg); }
+    .acc-body { display: none; padding-bottom: 28px; }
+    .acc-body.open { display: block; }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-block;
+      background: #f0f0f2; color: #111113;
+      padding: 14px 30px; font-size: 15px; font-weight: 500;
+      font-family: 'DM Sans', Arial, sans-serif;
+      cursor: pointer; border: none;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-ghost {
+      display: inline-block;
+      border: 1px solid rgba(240,240,242,0.22);
+      color: #f0f0f2;
+      padding: 14px 30px; font-size: 15px;
+      font-family: 'DM Sans', Arial, sans-serif;
+      cursor: pointer; background: none;
+      transition: border-color 0.15s;
+    }
+    .btn-ghost:hover { border-color: rgba(240,240,242,0.5); }
+
+    /* Nav links */
+    .nav-link { font-size: 15px; color: rgba(240,240,242,0.55); transition: color 0.15s; }
+    .nav-link:hover { color: #f0f0f2; }
+
+    /* Work card hover */
+    .work-img { overflow: hidden; }
+    .work-img img { transition: transform 0.45s ease; display: block; width: 100%; height: 100%; object-fit: cover; }
+    .work-img:hover img { transform: scale(1.03); }
+
+    /* Animated rotating word */
+    .anim-word-wrap {
+      position: relative;
+      display: inline-block;
+      height: 1.1em;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .anim-word {
+      display: inline-block;
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(240,240,242,0.55);
+      animation: wordIn 0.55s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .anim-word.out {
+      animation: wordOut 0.35s ease forwards;
+    }
+    @keyframes wordIn {
+      from { opacity: 0; transform: translateY(60px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+    @keyframes wordOut {
+      from { opacity: 1; transform: translateY(0);    }
+      to   { opacity: 0; transform: translateY(-50px);}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════ -->
+<nav style="position:sticky;top:0;z-index:100;background:#111113;border-bottom:1px solid rgba(240,240,242,0.08);">
+  <div class="wrap" style="height:64px;display:flex;align-items:center;justify-content:space-between;">
+
+    <!-- Logo mark (icon only, no text) -->
+    <a href="#" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <rect width="28" height="28" rx="6" fill="rgba(240,240,242,0.1)"/>
+        <path d="M8 14h12M14 8v12" stroke="#f0f0f2" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </a>
+
+    <div style="display:flex;align-items:center;gap:36px;">
+      <a href="#" class="nav-link">Work</a>
+      <a href="#" class="nav-link">Services</a>
+      <a href="#" class="nav-link">About</a>
+      <a href="#" class="nav-link">Blog</a>
+      <a href="#" class="btn-ghost" style="padding:8px 20px;font-size:14px;">Contact</a>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section>
+  <div class="wrap" style="padding-top:88px;padding-bottom:0;">
+
+    <!-- Badge -->
+    <div style="margin-bottom:40px;">
+      <span style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(240,240,242,0.13);border-radius:100px;padding:7px 16px;font-size:13px;color:rgba(240,240,242,0.5);">
+        <span style="width:7px;height:7px;border-radius:50%;background:#4ade80;flex-shrink:0;"></span>
+        Now accepting new clients
+      </span>
+    </div>
+
+    <!-- Animated heading (two lines) -->
+    <p style="font-size:clamp(48px,5.2vw,88px);font-weight:300;line-height:1.04;letter-spacing:-0.03em;margin:0;">
+      We help B2B companies grow
+    </p>
+    <p style="font-size:clamp(48px,5.2vw,88px);font-weight:300;line-height:1.04;letter-spacing:-0.03em;margin:0 0 40px;display:flex;align-items:baseline;gap:0.2em;">
+      <span style="color:rgba(240,240,242,0.22);">—&nbsp;</span>
+      <span class="anim-word-wrap"><span class="anim-word" id="anim-word">faster</span></span>
+    </p>
+
+    <!-- Subtext row -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;padding-bottom:96px;">
+      <div>
+        <p style="font-size:20px;color:rgba(240,240,242,0.44);margin:0 0 16px;line-height:1.45;">
+          Tens of millions of dollars generated (&amp; more saved)
+        </p>
+        <p style="font-size:16px;color:rgba(240,240,242,0.28);margin:0;max-width:440px;line-height:1.75;">
+          We embed AI-powered growth systems directly into your GTM engine — from first touch to closed-won. No bloat, no juniors, no fluff.
+        </p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;align-items:center;">
+        <a href="#" class="btn-ghost">See our work</a>
+        <a href="#" class="btn-primary">Book a call →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr>
+
+
+<!-- ══════════════════════════════════════════
+     STATS
+══════════════════════════════════════════ -->
+<section>
+  <div class="wrap" style="padding-top:64px;padding-bottom:64px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-left:1px solid rgba(240,240,242,0.08);">
+
+      <div style="padding:0 56px 0 40px;border-right:1px solid rgba(240,240,242,0.08);">
+        <p style="font-size:56px;font-weight:300;line-height:1;letter-spacing:-0.03em;margin:0 0 10px;">$40M+</p>
+        <p style="font-size:14px;color:rgba(240,240,242,0.38);margin:0;line-height:1.5;">Revenue generated<br>for clients</p>
+      </div>
+
+      <div style="padding:0 56px 0 40px;border-right:1px solid rgba(240,240,242,0.08);">
+        <p style="font-size:56px;font-weight:300;line-height:1;letter-spacing:-0.03em;margin:0 0 10px;">50+</p>
+        <p style="font-size:14px;color:rgba(240,240,242,0.38);margin:0;line-height:1.5;">B2B companies<br>scaled</p>
+      </div>
+
+      <div style="padding:0 56px 0 40px;">
+        <p style="font-size:56px;font-weight:300;line-height:1;letter-spacing:-0.03em;margin:0 0 10px;">4yr</p>
+        <p style="font-size:14px;color:rgba(240,240,242,0.38);margin:0;line-height:1.5;">In-house<br>since 2020</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr>
+
+
+<!-- ══════════════════════════════════════════
+     TEAM PHOTOS + WHO WE ARE
+══════════════════════════════════════════ -->
+<section>
+  <div class="wrap" style="padding-top:80px;padding-bottom:80px;">
+
+    <!-- Two full-width photos side by side -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:64px;">
+      <div class="work-img" style="aspect-ratio:3/2;">
+        <img src="https://picsum.photos/seed/b2bhero1/900/600" alt="" class="photo-edit">
+      </div>
+      <div class="work-img" style="aspect-ratio:3/2;">
+        <img src="https://picsum.photos/seed/b2bhero2/900/600" alt="" class="photo-edit">
+      </div>
+    </div>
+
+    <!-- Who we are text block -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;">
+
+      <div>
+        <p style="font-size:11px;color:rgba(240,240,242,0.32);letter-spacing:0.12em;text-transform:uppercase;margin:0 0 24px;">Who we are</p>
+        <h2 style="font-size:clamp(28px,2.8vw,44px);font-weight:300;line-height:1.15;letter-spacing:-0.02em;margin:0;color:#f0f0f2;">
+          A team obsessed<br>with one thing: making<br>B2B companies grow.
+        </h2>
+      </div>
+
+      <div style="padding-top:4px;">
+        <p style="font-size:17px;color:rgba(240,240,242,0.55);line-height:1.72;margin:0 0 28px;">
+          We're not a traditional agency. We're a small, senior team that embeds directly into your go-to-market motion and builds the systems, sequences, and infrastructure that create compounding growth.
+        </p>
+        <p style="font-size:15px;color:rgba(240,240,242,0.35);line-height:1.72;margin:0 0 36px;">
+          Every engagement is led by a senior operator with real B2B experience — not passed down to a junior team after the sales call. We stay close, move fast, and don't stop until the results are locked in.
+        </p>
+        <div style="display:flex;align-items:center;gap:32px;">
+          <div>
+            <p style="font-size:28px;font-weight:300;letter-spacing:-0.02em;margin:0 0 4px;">100%</p>
+            <p style="font-size:12px;color:rgba(240,240,242,0.32);margin:0;text-transform:uppercase;letter-spacing:0.08em;">Senior-led</p>
+          </div>
+          <div style="width:1px;height:40px;background:rgba(240,240,242,0.1);"></div>
+          <div>
+            <p style="font-size:28px;font-weight:300;letter-spacing:-0.02em;margin:0 0 4px;">No&nbsp;lock-ins</p>
+            <p style="font-size:12px;color:rgba(240,240,242,0.32);margin:0;text-transform:uppercase;letter-spacing:0.08em;">Month-to-month</p>
+          </div>
+          <div style="width:1px;height:40px;background:rgba(240,240,242,0.1);"></div>
+          <div>
+            <p style="font-size:28px;font-weight:300;letter-spacing:-0.02em;margin:0 0 4px;">Since&nbsp;2020</p>
+            <p style="font-size:12px;color:rgba(240,240,242,0.32);margin:0;text-transform:uppercase;letter-spacing:0.08em;">In-house</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr>
+
+
+<!-- ══════════════════════════════════════════
+     SHAREHOLDERS
+══════════════════════════════════════════ -->
+<section>
+  <div class="wrap" style="padding-top:80px;padding-bottom:80px;">
+
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;">
+      <div>
+        <p style="font-size:11px;color:rgba(240,240,242,0.32);letter-spacing:0.12em;text-transform:uppercase;margin:0 0 16px;">Shareholders</p>
+        <h2 style="font-size:clamp(28px,2.8vw,42px);font-weight:300;line-height:1.15;letter-spacing:-0.02em;margin:0;">
+          The people behind<br>the company
+        </h2>
+      </div>
+      <p style="font-size:15px;color:rgba(240,240,242,0.35);max-width:340px;line-height:1.7;margin:0;text-align:right;">
+        A tight-knit group of operators and investors who've built and scaled B2B companies from the ground up.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;">
+
+      <!-- CEO -->
+      <div>
+        <div style="overflow:hidden;aspect-ratio:3/4;background:#1a1a1e;">
+          <img src="shareholder-ceo.jpg" alt="CEO"
+               style="width:100%;height:100%;object-fit:cover;object-position:top center;filter:brightness(0.92) contrast(1.05);">
+        </div>
+        <div style="padding:20px 0 0;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
+            <p style="font-size:17px;font-weight:400;margin:0;color:#f0f0f2;">CEO</p>
+            <span style="font-size:11px;color:rgba(240,240,242,0.28);border:1px solid rgba(240,240,242,0.12);padding:2px 8px;letter-spacing:0.06em;">CEO</span>
+          </div>
+          <p style="font-size:12px;color:rgba(240,240,242,0.35);margin:0;text-transform:uppercase;letter-spacing:0.09em;">Chief Executive Officer</p>
+        </div>
+      </div>
+
+      <!-- Giannis — CFO -->
+      <div>
+        <div style="overflow:hidden;aspect-ratio:3/4;background:#1a1a1e;">
+          <img src="shareholder-cfo.jpg" alt="Giannis"
+               style="width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:brightness(0.92) contrast(1.05);">
+        </div>
+        <div style="padding:20px 0 0;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
+            <p style="font-size:17px;font-weight:400;margin:0;color:#f0f0f2;">Giannis</p>
+            <span style="font-size:11px;color:rgba(240,240,242,0.28);border:1px solid rgba(240,240,242,0.12);padding:2px 8px;letter-spacing:0.06em;">CFO</span>
+          </div>
+          <p style="font-size:12px;color:rgba(240,240,242,0.35);margin:0;text-transform:uppercase;letter-spacing:0.09em;">Chief Financial Officer</p>
+        </div>
+      </div>
+
+      <!-- Ruslan — COO -->
+      <div>
+        <div style="overflow:hidden;aspect-ratio:3/4;background:#1a1a1e;">
+          <img src="shareholder-coo.jpg" alt="Ruslan"
+               style="width:100%;height:100%;object-fit:cover;object-position:top center;filter:brightness(0.92) contrast(1.05);">
+        </div>
+        <div style="padding:20px 0 0;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
+            <p style="font-size:17px;font-weight:400;margin:0;color:#f0f0f2;">Ruslan</p>
+            <span style="font-size:11px;color:rgba(240,240,242,0.28);border:1px solid rgba(240,240,242,0.12);padding:2px 8px;letter-spacing:0.06em;">COO</span>
+          </div>
+          <p style="font-size:12px;color:rgba(240,240,242,0.35);margin:0;text-transform:uppercase;letter-spacing:0.09em;">Chief Operating Officer</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr>
+
+
+<!-- ══════════════════════════════════════════
+     SOME OF OUR WORK
+══════════════════════════════════════════ -->
+<section>
+  <div class="wrap" style="padding-top:80px;padding-bottom:80px;">
+    <p style="font-size:11px;color:rgba(240,240,242,0.32);letter-spacing:0.12em;text-transform:uppercase;margin:0 0 48px;">Some of our work</p>
+
+    <!-- 3-column grid -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;">
+
+      <!-- Project 1 -->
+      <div>
+        <div class="work-img" style="aspect-ratio:4/3;">
+          <img src="https://picsum.photos/seed/b2bwork1/800/600" alt="" class="photo-edit">
+        </div>
+        <div style="padding:20px 0 0;">
+          <p style="font-size:11px;color:rgba(240,240,242,0.28);margin:0 0 6px;text-transform:uppercase;letter-spacing:0.08em;">SaaS · Lead Generation</p>
+          <p style="font-size:16px;margin:0;color:#f0f0f2;">ClientFlow Pro</p>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div>
+        <div class="work-img" style="aspect-ratio:4/3;">
+          <img src="https://picsum.photos/seed/b2bwork2/800/600" alt="" class="photo-edit">
+        </div>
+        <div style="padding:20px 0 0;">
+          <p style="font-size:11px;color:rgba(240,240,242,0.28);margin:0 0 6px;text-transform:uppercase;letter-spacing:0.08em;">Enterprise · RevOps</p>
+          <p style="font-size:16px;margin:0;color:#f0f0f2;">SuiteStack Inc.</p>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div>
+        <div class="work-img" style="aspect-ratio:4/3;">
+          <img src="https://picsum.photos/seed/b2bwork3/800/600" alt="" class="photo-edit">
+        </div>
+        <div style="padding:20px 0 0;">
+          <p style="font-size:11px;color:rgba(240,240,242,0.28);margin:0 0 6px;text-transform:uppercase;letter-spacing:0.08em;">Fintech · Outbound</p>
+          <p style="font-size:16px;margin:0;color:#f0f0f2;">Meridian Capital</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr>
+
+
+<!-- ══════════════════════════════════════════
+     IN-HOUSE SINCE 2020 / TESTIMONIALS
+══════════════════════════════════════════ -->
+<section>
+  <div class="wrap" style="padding-top:80px;padding-bottom:80px;">
+    <p style="font-size:11px;color:rgba(240,240,242,0.32);letter-spacing:0.12em;text-transform:uppercase;margin:0 0 56px;">In-house since 2020</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;">
+
+      <!-- Testimonial 1 -->
+      <div style="padding:40px 40px 40px 0;border-right:1px solid rgba(240,240,242,0.08);">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+          <img src="https://picsum.photos/seed/person11/96/96" alt="" class="photo-portrait" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div>
+            <p style="font-size:15px;font-weight:500;margin:0 0 3px;color:#f0f0f2;">Nick Stenson</p>
+            <p style="font-size:12px;color:rgba(240,240,242,0.36);margin:0;">CEO, ClientFlow Pro</p>
+          </div>
+        </div>
+        <p style="font-size:16px;color:rgba(240,240,242,0.68);line-height:1.72;margin:0;">
+          "They rebuilt our entire acquisition engine. Within 90 days we were generating 3× the qualified pipeline with half the manual effort."
+        </p>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div style="padding:40px 40px;border-right:1px solid rgba(240,240,242,0.08);">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+          <img src="https://picsum.photos/seed/person22/96/96" alt="" class="photo-portrait" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div>
+            <p style="font-size:15px;font-weight:500;margin:0 0 3px;color:#f0f0f2;">Cody Wheeler</p>
+            <p style="font-size:12px;color:rgba(240,240,242,0.36);margin:0;">VP Sales, SuiteStack</p>
+          </div>
+        </div>
+        <p style="font-size:16px;color:rgba(240,240,242,0.68);line-height:1.72;margin:0;">
+          "The team understood our ICP better than most of our internal salespeople. Their AI-driven sequences cut our CAC by 40% in Q1 alone."
+        </p>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div style="padding:40px 0 40px 40px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+          <img src="https://picsum.photos/seed/person33/96/96" alt="" class="photo-portrait" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div>
+            <p style="font-size:15px;font-weight:500;margin:0 0 3px;color:#f0f0f2;">Georgia Kim</p>
+            <p style="font-size:12px;color:rgba(240,240,242,0.36);margin:0;">CMO, Meridian Capital</p>
+          </div>
+        </div>
+        <p style="font-size:16px;color:rgba(240,240,242,0.68);line-height:1.72;margin:0;">
+          "We tried three other agencies before this team. None of them thought in systems the way they do. Genuinely different approach to B2B growth."
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr>
+
+
+<!-- ══════════════════════════════════════════
+     WHAT WE SPECIALIZE IN
+══════════════════════════════════════════ -->
+<section>
+  <div class="wrap" style="padding-top:80px;padding-bottom:80px;">
+    <p style="font-size:11px;color:rgba(240,240,242,0.32);letter-spacing:0.12em;text-transform:uppercase;margin:0 0 56px;">What we specialize in</p>
+
+    <div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>Lead Generation</span>
+          <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="10" y1="2" x2="10" y2="18"/><line x1="2" y1="10" x2="18" y2="10"/>
+          </svg>
+        </button>
+        <div class="acc-body">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+            <span class="tag">Outbound sequences</span>
+            <span class="tag">LinkedIn automation</span>
+            <span class="tag">Cold email</span>
+            <span class="tag">ICP research</span>
+          </div>
+          <p style="font-size:15px;color:rgba(240,240,242,0.42);line-height:1.72;margin:0;max-width:680px;">
+            AI-powered prospecting systems that find, qualify, and engage your ideal customers at scale — without burning your domain reputation or your team's time.
+          </p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>Revenue Operations</span>
+          <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="10" y1="2" x2="10" y2="18"/><line x1="2" y1="10" x2="18" y2="10"/>
+          </svg>
+        </button>
+        <div class="acc-body">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+            <span class="tag">CRM architecture</span>
+            <span class="tag">Pipeline analytics</span>
+            <span class="tag">Forecasting</span>
+            <span class="tag">HubSpot / Salesforce</span>
+          </div>
+          <p style="font-size:15px;color:rgba(240,240,242,0.42);line-height:1.72;margin:0;max-width:680px;">
+            Clean up your revenue data, automate workflows, and build dashboards that give leadership real-time visibility into what's actually driving growth.
+          </p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>Frontend Experiences</span>
+          <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="10" y1="2" x2="10" y2="18"/><line x1="2" y1="10" x2="18" y2="10"/>
+          </svg>
+        </button>
+        <div class="acc-body">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+            <span class="tag">Landing pages</span>
+            <span class="tag">Webflow</span>
+            <span class="tag">A/B testing</span>
+            <span class="tag">Conversion rate</span>
+          </div>
+          <p style="font-size:15px;color:rgba(240,240,242,0.42);line-height:1.72;margin:0;max-width:680px;">
+            High-converting pages and interactive experiences built to turn traffic into pipeline — no bloated dev cycles required.
+          </p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>Hiring Systems</span>
+          <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="10" y1="2" x2="10" y2="18"/><line x1="2" y1="10" x2="18" y2="10"/>
+          </svg>
+        </button>
+        <div class="acc-body">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+            <span class="tag">ATS setup</span>
+            <span class="tag">Job descriptions</span>
+            <span class="tag">Sourcing</span>
+            <span class="tag">Screening automation</span>
+          </div>
+          <p style="font-size:15px;color:rgba(240,240,242,0.42);line-height:1.72;margin:0;max-width:680px;">
+            Build the hiring infrastructure to attract and close top-tier GTM talent fast — without a dedicated recruiting team.
+          </p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>Backend Infrastructure</span>
+          <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="10" y1="2" x2="10" y2="18"/><line x1="2" y1="10" x2="18" y2="10"/>
+          </svg>
+        </button>
+        <div class="acc-body">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+            <span class="tag">API integrations</span>
+            <span class="tag">Data pipelines</span>
+            <span class="tag">Zapier / Make</span>
+            <span class="tag">Webhooks</span>
+          </div>
+          <p style="font-size:15px;color:rgba(240,240,242,0.42);line-height:1.72;margin:0;max-width:680px;">
+            Connect your stack. Automate the manual. Build the plumbing that makes every other system work better together.
+          </p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>AI Strategy &amp; Training</span>
+          <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="10" y1="2" x2="10" y2="18"/><line x1="2" y1="10" x2="18" y2="10"/>
+          </svg>
+        </button>
+        <div class="acc-body">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+            <span class="tag">LLM workflows</span>
+            <span class="tag">Prompt engineering</span>
+            <span class="tag">Team training</span>
+            <span class="tag">AI roadmap</span>
+          </div>
+          <p style="font-size:15px;color:rgba(240,240,242,0.42);line-height:1.72;margin:0;max-width:680px;">
+            Identify where AI creates leverage in your business, build the workflows, and train your team to operate at 10× without hiring 10×.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr>
+
+
+<!-- ══════════════════════════════════════════
+     A–Z PROCESS
+══════════════════════════════════════════ -->
+<section>
+  <div class="wrap" style="padding-top:80px;padding-bottom:80px;">
+    <p style="font-size:11px;color:rgba(240,240,242,0.32);letter-spacing:0.12em;text-transform:uppercase;margin:0 0 56px;">A–Z from first call to launch</p>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;">
+
+      <div style="padding:0 40px 0 0;border-right:1px solid rgba(240,240,242,0.08);">
+        <p style="font-size:11px;color:rgba(240,240,242,0.22);margin:0 0 14px;letter-spacing:0.08em;">01</p>
+        <p style="font-size:17px;font-weight:500;margin:0 0 10px;">Discovery call</p>
+        <p style="font-size:14px;color:rgba(240,240,242,0.4);line-height:1.7;margin:0;">We map your current GTM motion and identify the highest-leverage gaps in your acquisition engine.</p>
+      </div>
+
+      <div style="padding:0 40px;border-right:1px solid rgba(240,240,242,0.08);">
+        <p style="font-size:11px;color:rgba(240,240,242,0.22);margin:0 0 14px;letter-spacing:0.08em;">02</p>
+        <p style="font-size:17px;font-weight:500;margin:0 0 10px;">Strategy sprint</p>
+        <p style="font-size:14px;color:rgba(240,240,242,0.4);line-height:1.7;margin:0;">A focused week to build your growth blueprint and prioritise execution order by ROI potential.</p>
+      </div>
+
+      <div style="padding:0 40px;border-right:1px solid rgba(240,240,242,0.08);">
+        <p style="font-size:11px;color:rgba(240,240,242,0.22);margin:0 0 14px;letter-spacing:0.08em;">03</p>
+        <p style="font-size:17px;font-weight:500;margin:0 0 10px;">Build &amp; integrate</p>
+        <p style="font-size:14px;color:rgba(240,240,242,0.4);line-height:1.7;margin:0;">We build the systems, sequences, and infrastructure — embedded directly into your existing stack.</p>
+      </div>
+
+      <div style="padding:0 0 0 40px;">
+        <p style="font-size:11px;color:rgba(240,240,242,0.22);margin:0 0 14px;letter-spacing:0.08em;">04</p>
+        <p style="font-size:17px;font-weight:500;margin:0 0 10px;">Launch &amp; optimise</p>
+        <p style="font-size:14px;color:rgba(240,240,242,0.4);line-height:1.7;margin:0;">Go live, monitor performance, and iterate weekly until results are locked in and repeatable.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr>
+
+
+<!-- ══════════════════════════════════════════
+     CTA
+══════════════════════════════════════════ -->
+<section>
+  <div class="wrap" style="padding-top:120px;padding-bottom:120px;text-align:center;">
+    <h2 style="font-size:clamp(40px,5vw,72px);font-weight:300;line-height:1.05;letter-spacing:-0.03em;margin:0 0 28px;">Ready to scale with AI?</h2>
+    <p style="font-size:18px;color:rgba(240,240,242,0.42);margin:0 auto 52px;max-width:420px;line-height:1.65;">
+      Book a free 30-minute strategy call. We'll show you exactly where AI moves the needle in your growth motion.
+    </p>
+    <a href="#" class="btn-primary" style="font-size:16px;padding:16px 40px;">Book a call →</a>
+  </div>
+</section>
+
+<hr>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="wrap" style="padding-top:64px;padding-bottom:48px;">
+
+    <div style="display:grid;grid-template-columns:280px 1fr;gap:80px;margin-bottom:64px;">
+
+      <!-- Brand column -->
+      <div>
+        <div style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-bottom:16px;">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="6" fill="rgba(240,240,242,0.1)"/>
+            <path d="M8 14h12M14 8v12" stroke="#f0f0f2" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p style="font-size:14px;color:rgba(240,240,242,0.3);margin:0;line-height:1.65;max-width:200px;">AI growth systems for fast-moving B2B companies.</p>
+      </div>
+
+      <!-- Links grid -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:48px;">
+
+        <div>
+          <p style="font-size:11px;color:rgba(240,240,242,0.26);text-transform:uppercase;letter-spacing:0.1em;margin:0 0 16px;">Services</p>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px;">
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">Lead Generation</a></li>
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">Revenue Ops</a></li>
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">Frontend</a></li>
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">Hiring Systems</a></li>
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">AI Strategy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p style="font-size:11px;color:rgba(240,240,242,0.26);text-transform:uppercase;letter-spacing:0.1em;margin:0 0 16px;">Company</p>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px;">
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">Work</a></li>
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">About</a></li>
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">Blog</a></li>
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">Careers</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p style="font-size:11px;color:rgba(240,240,242,0.26);text-transform:uppercase;letter-spacing:0.1em;margin:0 0 16px;">Get in touch</p>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px;">
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">hello@agency.co</a></li>
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">LinkedIn</a></li>
+            <li><a href="#" style="font-size:14px;color:rgba(240,240,242,0.48);">Twitter / X</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div style="border-top:1px solid rgba(240,240,242,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <p style="font-size:13px;color:rgba(240,240,242,0.2);margin:0;">© 2025 Growth Agency. All rights reserved.</p>
+      <p style="font-size:13px;color:rgba(240,240,242,0.2);margin:0;">Privacy Policy · Terms of Service</p>
+    </div>
+
+  </div>
+</footer>
+
+
+<script>
+  /* Accordion */
+  function toggleAcc(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.acc-btn').forEach(b => b.classList.remove('open'));
+    if (!isOpen) {
+      body.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  /* Animated rotating word in hero */
+  (function () {
+    const words = ['faster', 'smarter', 'at scale', 'with AI', 'without guesswork', 'profitably'];
+    let idx = 0;
+    const el = document.getElementById('anim-word');
+    const wrap = el.parentElement;
+
+    function next() {
+      idx = (idx + 1) % words.length;
+      /* slide out */
+      el.classList.add('out');
+      setTimeout(() => {
+        el.textContent = words[idx];
+        el.classList.remove('out');
+        /* restart wordIn by forcing reflow */
+        el.style.animation = 'none';
+        el.offsetHeight;
+        el.style.animation = '';
+      }, 340);
+    }
+
+    setInterval(next, 2400);
+  })();
+</script>
+
+</body>
+</html>
